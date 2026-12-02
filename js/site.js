@@ -227,6 +227,8 @@ window.REVO = { restoringFocus: false };
     var fields = [
       [el.nome, function (v) { return v.trim().length >= 2; }],
       [el.sobrenome, function (v) { return v.trim().length >= 2; }],
+      [el.empresa, function (v) { return v.trim().length >= 2; }],
+      [el.cargo, function (v) { return v.trim().length >= 2; }],
       [el.email, function (v) {
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) return false;
         return isFreeMail(v) ? MSG_EMAIL_CORP : true;
@@ -292,6 +294,8 @@ window.REVO = { restoringFocus: false };
       return {
         nome: el.nome.value.trim(),
         sobrenome: el.sobrenome.value.trim(),
+        empresa: el.empresa.value.trim(),
+        cargo: el.cargo.value.trim(),
         email: el.email.value.trim(),
         whatsapp: "+55" + phoneDigits(el.whatsapp.value),
         mensagem: el.mensagem.value.trim(),
